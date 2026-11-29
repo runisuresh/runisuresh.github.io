@@ -69,13 +69,21 @@ h2:first-of-type{margin-top:1.4rem}
 .hero h1{font-size:clamp(3.2rem,9vw,6rem);font-style:italic;letter-spacing:-.01em}
 .hero .lead{font-size:1.25rem;color:var(--muted);margin:1.1rem 0 1.6rem}
 
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem;margin:1rem 0 2rem}
-.tile{display:block;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.2rem;margin:1rem 0 2rem}
+.tile{grid-column:span 2;display:block;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.tile:nth-child(4){grid-column:2 / span 2}
+.tile:nth-child(5){grid-column:4 / span 2}
 .tile:hover{border-color:var(--accent)}
 .tile .pic{display:block;width:100%;aspect-ratio:4/3;background-color:var(--pic);background-size:cover;background-position:center;background-repeat:no-repeat;border-bottom:1px solid var(--line)}
 .tile .t{display:block;padding:.9rem 1.1rem 1.1rem}
 .tile h2{font-size:1.45rem;margin:0 0 .15rem}
 .tile p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.45}
+
+@media (max-width:860px){
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile:nth-child(4){grid-column:span 2}
+  .tile:nth-child(5){grid-column:2 / span 2}
+}
 
 .entry{padding:.9rem 0 1rem 1.4rem;border-left:2px solid var(--line);position:relative}
 .entry::before{content:"";position:absolute;left:-6px;top:1.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
