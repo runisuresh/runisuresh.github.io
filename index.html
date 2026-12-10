@@ -12,6 +12,7 @@
   try{t=localStorage.getItem('theme')}catch(e){}
   if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
   document.documentElement.setAttribute('data-theme',t);
+  if(window.IntersectionObserver&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js')}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,8 +56,16 @@ nav a[aria-current="page"]{color:var(--accent);border-left-color:var(--accent)}
 
 main{padding:2.5rem 0 4rem;min-width:0}
 .page{display:block;padding:0 0 3.5rem;scroll-margin-top:1rem}
-.page+.page{border-top:1px solid var(--line);padding-top:3rem}
+.page+.page{padding-top:1rem}
+.page+.page::before{content:"";display:block;height:56px;margin:0 0 2.6rem;background:url("ornaments/orn6.png") center/auto 100% no-repeat;opacity:.55}
 #contact{min-height:60vh}
+.eyebrow{margin:0 0 .5rem;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+.thread{position:fixed;top:0;right:12px;height:100vh;width:2px;background:var(--line);z-index:5;pointer-events:none}
+.thread span{display:block;width:100%;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:top}
 .page>h1{font-size:clamp(2.3rem,6vw,3.4rem);font-style:italic;margin-bottom:1rem}
 .sub{color:var(--muted);margin-bottom:1.6rem}
 .sub:empty{display:none}
@@ -133,6 +142,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 <body>
 
 <div class="bgpat" aria-hidden="true"></div>
+<div class="thread" aria-hidden="true"><span id="thread"></span></div>
 <header class="banner" role="img" aria-label="Sky"></header>
 
 <div class="wrap">
@@ -163,6 +173,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 
 <!-- ABOUT -->
 <section class="page" id="about" aria-labelledby="h-about">
+  <p class="eyebrow" aria-hidden="true">01 · About</p>
   <h1 id="h-about">About me</h1>
   <img class="orn" src="ornaments/orn3.png" alt="">
   <figure class="photo portrait"><img src="images/portrait.JPG" alt="Portrait of Vaaruni"></figure>
@@ -173,6 +184,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 
 <!-- RESEARCH -->
 <section class="page" id="research" aria-labelledby="h-research">
+  <p class="eyebrow" aria-hidden="true">02 · Research</p>
   <h1 id="h-research">Research</h1>
   <img class="orn" src="ornaments/orn8.png" alt="">
 
@@ -215,11 +227,12 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
     </figure>
   </div>
 
-  <p style="margin-top:1.2rem">The details of my research experience and projects are on my <a href="cv.pdf" target="_blank" rel="noopener">CV</a>.</p>
+  <p style="margin-top:1.2rem">The details of my research experience and projects are on my CV, which I’m happy to share: <a href="mailto:vaaruni16@gmail.com?subject=CV%20request&body=Hi%20Vaaruni%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20CV.%0A%0AName%3A%0AAffiliation%20or%20reason%3A%0A">request a copy</a>.</p>
 </section>
 
 <!-- EDUCATION & SKILLS -->
 <section class="page" id="education" aria-labelledby="h-edu">
+  <p class="eyebrow" aria-hidden="true">03 · Education</p>
   <h1 id="h-edu">Education</h1>
   <img class="orn" src="ornaments/orn8.png" alt="">
 
@@ -241,11 +254,12 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
   <p class="skillgroup">Hardware</p>
   <ul class="tags"><li>Custom PCB design (KiCAD)</li><li>Arduino</li><li>CAD</li></ul>
 
-  <p style="margin-top:1.6rem">My teaching, mentoring and community work are on my <a href="cv.pdf" target="_blank" rel="noopener">CV</a>.</p>
+  <p style="margin-top:1.6rem">My teaching, mentoring and community work are on my CV, which I’m happy to share: <a href="mailto:vaaruni16@gmail.com?subject=CV%20request&body=Hi%20Vaaruni%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20CV.%0A%0AName%3A%0AAffiliation%20or%20reason%3A%0A">request a copy</a>.</p>
 </section>
 
 <!-- DANCE & ART -->
 <section class="page" id="creative" aria-labelledby="h-creative">
+  <p class="eyebrow" aria-hidden="true">04 · The Arts</p>
   <h1 id="h-creative">The Arts</h1>
   <img class="orn" src="ornaments/orn6.png" alt="">
 
@@ -268,6 +282,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 
 <!-- WRITING -->
 <section class="page" id="writing" aria-labelledby="h-writing">
+  <p class="eyebrow" aria-hidden="true">05 · Writing</p>
   <h1 id="h-writing">Writing</h1>
   <img class="orn" src="ornaments/orn6.png" alt="">
   <p class="sub">Essays and fiction, mostly about memory and selfhood.</p>
@@ -309,11 +324,12 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 
 <!-- CONTACT -->
 <section class="page" id="contact" aria-labelledby="h-contact">
+  <p class="eyebrow" aria-hidden="true">06 · Contact</p>
   <h1 id="h-contact">Contact</h1>
   <img class="orn" src="ornaments/orn5.png" alt="">
   <p><a href="mailto:vaaruni16@gmail.com">vaaruni16@gmail.com</a></p>
   <p>
-  <a href="cv.pdf" target="_blank" rel="noopener">Download my CV</a> ·
+  <a href="mailto:vaaruni16@gmail.com?subject=CV%20request&body=Hi%20Vaaruni%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20CV.%0A%0AName%3A%0AAffiliation%20or%20reason%3A%0A">Request my CV</a> ·
   <a href="https://github.com/runisuresh" target="_blank" rel="noopener">GitHub</a> ·
   <a href="https://www.goodreads.com/user/show/171788341-runi-suresh" target="_blank" rel="noopener">Goodreads</a>
 </p>
@@ -332,6 +348,8 @@ function spy(){
   var y = window.innerHeight * 0.35, cur = secs[0].id;
   secs.forEach(function(sec){ if(sec.getBoundingClientRect().top <= y) cur = sec.id; });
   if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1].id;
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('thread').style.transform = 'scaleY(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
   links.forEach(function(a){
     if(a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
@@ -376,6 +394,19 @@ label();
       rail.scrollBy({left:step, behavior:'smooth'});
     }
   }, 3500);
+})();
+
+(function(){
+  if(!document.documentElement.classList.contains('js')) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.page > *').forEach(function(el){
+    el.classList.add('reveal');
+    io.observe(el);
+  });
 })();
 </script>
 </body>
