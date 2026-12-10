@@ -54,9 +54,9 @@ nav a[aria-current="page"]{color:var(--accent);border-left-color:var(--accent)}
 .toggle:hover{border-color:var(--accent)}
 
 main{padding:2.5rem 0 4rem;min-width:0}
-.page{display:none}
-.page.on{display:block;animation:in .4s ease}
-@keyframes in{from{opacity:0}to{opacity:1}}
+.page{display:block;padding:0 0 3.5rem;scroll-margin-top:1rem}
+.page+.page{border-top:1px solid var(--line);padding-top:3rem}
+#contact{min-height:60vh}
 .page>h1{font-size:clamp(2.3rem,6vw,3.4rem);font-style:italic;margin-bottom:1rem}
 .sub{color:var(--muted);margin-bottom:1.6rem}
 .sub:empty{display:none}
@@ -68,22 +68,6 @@ h2:first-of-type{margin-top:1.4rem}
 .hero .orn{width:min(200px,55%)}
 .hero h1{font-size:clamp(3.2rem,9vw,6rem);font-style:italic;letter-spacing:-.01em}
 .hero .lead{font-size:1.25rem;color:var(--muted);margin:1.1rem 0 1.6rem}
-
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.2rem;margin:1rem 0 2rem}
-.tile{grid-column:span 2;display:block;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink)}
-.tile:nth-child(4){grid-column:2 / span 2}
-.tile:nth-child(5){grid-column:4 / span 2}
-.tile:hover{border-color:var(--accent)}
-.tile .pic{display:block;width:100%;aspect-ratio:4/3;background-color:var(--pic);background-size:cover;background-position:center;background-repeat:no-repeat;border-bottom:1px solid var(--line)}
-.tile .t{display:block;padding:.9rem 1.1rem 1.1rem}
-.tile h2{font-size:1.45rem;margin:0 0 .15rem}
-.tile p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.45}
-
-@media (max-width:860px){
-  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .tile:nth-child(4){grid-column:span 2}
-  .tile:nth-child(5){grid-column:2 / span 2}
-}
 
 .entry{padding:.9rem 0 1rem 1.4rem;border-left:2px solid var(--line);position:relative}
 .entry::before{content:"";position:absolute;left:-6px;top:1.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
@@ -175,12 +159,6 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
     <h1 id="h-home">Vaaruni Suresh</h1>
     <p class="lead">neuroscience | engineering | classical dance</p>
   </div>
-  <div class="tiles">
-    <a class="tile" href="#about"><span class="pic" style="background-image:url('images/portrait.JPG'),url('ornaments/orn5.png');background-position:center 20%,center"></span>...    <a class="tile" href="#research"><span class="pic" style="background-image:url('images/survived_lab.PNG'),url('ornaments/orn5.png');background-position:center 10%,center"></span><span class="t"><h2>Research</h2></span></a>
-    <a class="tile" href="#education"><span class="pic" style="background-image:url('images/education.jpg'),url('ornaments/orn5.png')"></span><span class="t"><h2>Education</h2></span></a>
-    <a class="tile" href="#creative"><span class="pic" style="background-image:url('images/dance.jpg'),url('ornaments/orn5.png')"></span><span class="t"><h2>The Arts</h2></span></a>
-    <a class="tile" href="#writing"><span class="pic" style="background-image:url('images/writing.JPG'),url('ornaments/orn5.png')"></span><span class="t"><h2>Writing</h2></span></a>
-  </div>
 </section>
 
 <!-- ABOUT -->
@@ -219,7 +197,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
       <img src="images/rewardwell_prototyping.jpg" alt="Prototyping the reward well" loading="lazy">
       <figcaption><strong>Reward well prototyping for two-alternative forced-choice behavioural experiments</strong></figcaption>
     </figure>
-        <figure class="slide" tabindex="0">
+    <figure class="slide" tabindex="0">
       <img src="images/poster.jpg" alt="Poster presentation" loading="lazy">
       <figcaption><strong>NRS 2026</strong></figcaption>
     </figure>
@@ -349,22 +327,19 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-/* Page switching */
-var pages = document.querySelectorAll('.page'), links = document.querySelectorAll('nav a');
-function show(first){
-  var id = (location.hash || '#home').slice(1), el = document.getElementById(id);
-  if(!el || !el.classList.contains('page')) id = 'home';
-  pages.forEach(function(p){ p.classList.toggle('on', p.id === id); });
+var secs = Array.prototype.slice.call(document.querySelectorAll('.page')), links = document.querySelectorAll('nav a');
+function spy(){
+  var y = window.innerHeight * 0.35, cur = secs[0].id;
+  secs.forEach(function(sec){ if(sec.getBoundingClientRect().top <= y) cur = sec.id; });
+  if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1].id;
   links.forEach(function(a){
-    if(a.getAttribute('href') === '#' + id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    if(a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
-  window.scrollTo(0,0);
-  if(!first){ var h = document.querySelector('#' + id + ' h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
 }
-window.addEventListener('hashchange', function(){ show(false); });
-show(true);
+window.addEventListener('scroll', spy, {passive:true});
+window.addEventListener('resize', spy);
+spy();
 
-/* Dark / light toggle */
 var root = document.documentElement, btn = document.getElementById('theme');
 function label(){
   var dark = root.getAttribute('data-theme') === 'dark';
@@ -378,6 +353,30 @@ btn.addEventListener('click', function(){
   label();
 });
 label();
+
+(function(){
+  var rail = document.querySelector('#research .rail');
+  if(!rail || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var paused = false;
+  ['mouseenter','focusin','touchstart'].forEach(function(e){
+    rail.addEventListener(e, function(){ paused = true; });
+  });
+  ['mouseleave','focusout','touchend'].forEach(function(e){
+    rail.addEventListener(e, function(){ paused = false; });
+  });
+  setInterval(function(){
+    var r = rail.getBoundingClientRect();
+    if(paused || r.bottom < 0 || r.top > window.innerHeight) return;
+    var slides = rail.querySelectorAll('.slide');
+    var gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    var step = slides[0].offsetWidth + gap;
+    if(rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 5){
+      rail.scrollTo({left:0, behavior:'smooth'});
+    } else {
+      rail.scrollBy({left:step, behavior:'smooth'});
+    }
+  }, 3500);
+})();
 </script>
 </body>
 </html>
